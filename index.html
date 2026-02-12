@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why You Are Special For me</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    color:#fff;
+}
+
+.container{
+    width:90%;
+    max-width:400px;
+}
+
+button{
+    padding:12px 20px;
+    margin-top:20px;
+    border:none;
+    border-radius:25px;
+    background:#fff;
+    color:#ff5e78;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+.hidden{
+    display:none;
+}
+
+.door{
+    background:white;
+    color:#ff5e78;
+    padding:20px;
+    margin:15px 0;
+    border-radius:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.back-btn{
+    position:absolute;
+    top:15px;
+    left:15px;
+    background:white;
+    color:#ff5e78;
+    padding:6px 12px;
+    border-radius:15px;
+    font-size:12px;
+}
+
+/* Smooth Page Transition */
+.container > div {
+    transition: all 0.5s ease;
+}
+
+/* Glass Effect */
+.door, button {
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+
+.door:hover, button:hover {
+    transform: scale(1.05);
+}
+
+/* Heart Animation */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Romantic Background Glow */
+body {
+    animation: bgGlow 5s infinite alternate;
+}
+
+@keyframes bgGlow {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.1); }
+}
+
+.petal {
+    position: fixed;
+    top: -20px;
+    font-size: 20px;
+    animation: fall 6s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity:1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity:0; }
+}
+
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 10px;      /* chota size */
+    opacity: 0.6;         /* kam opacity */
+    animation: sparkleFade 1.2s ease-out forwards;
+    z-index: 1;           /* text ke neeche rahe */
+}
+
+@keyframes sparkleFade {
+    0% { opacity:0.6; transform:scale(0.8); }
+    100% { opacity:0; transform:scale(1.5); }
+}
+
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: red;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    0% { transform: translateY(0); opacity:1; }
+    100% { transform: translateY(100vh); opacity:0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+    <!-- Page 1 -->
+    <div id="page1">
+        <h2>Why You Are Special For Me ❤️</h2>
+        <button onclick="startExperience()">Click To Know</button>
+    </div>
+
+    <!-- Page 2 (Doors) -->
+<div id="page2" class="hidden">
+
+    <button class="back-btn" onclick="goHome()">Back</button>
+
+    <h3>Choose Your Door 🚪</h3>
+
+        <div class="door" onclick="createHearts(); openDoor('cute')">
+            Click this door if you are Cute 💖
+        </div>
+
+        <div class="door" onclick="createHearts(); openDoor('gorgeous')">
+            Click this door if you are Gorgeous ✨
+        </div>
+
+        <div class="door" onclick="createHearts(); openDoor('beautiful')">
+            Click this door if you are Beautiful 🌸
+        </div>
+    </div>
+
+    <!-- Cute Page -->
+    <div id="cute" class="hidden">
+        <button class="back-btn" onclick="goBack()">Back</button>
+        <h3>You Are The Definition Of Cuteness 💖</h3>
+       <p id="cuteText"></p>
+    </div>
+
+    <!-- Gorgeous Page -->
+    <div id="gorgeous" class="hidden">
+        <button class="back-btn" onclick="goBack()">Back</button>
+        <h3>You Are Absolutely Gorgeous ✨</h3>
+        <p id="gorgeousText"></p>
+    </div>
+
+    <!-- Beautiful Page -->
+    <div id="beautiful" class="hidden">
+        <button class="back-btn" onclick="goBack()">Back</button>
+        <h3>You Are Truly Beautiful 🌸</h3>
+        <p id="beautifulText"></p>
+    </div>
+
+</div>
+
+<script>
+function showDoors(){
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+}
+
+function openDoor(type){
+
+    createHearts();
+
+    document.getElementById("page2").classList.add("hidden");
+    document.getElementById(type).classList.remove("hidden");
+
+    if(type==="gorgeous"){
+        typeWriter("gorgeousText",
+        "Tumhari presence hi room ko bright kar deti hai. Tum naturally stunning ho.");
+        createConfetti();
+    }
+
+    if(type==="cute"){
+        typeWriter("cuteText",
+        "Tumhari smile duniya ka sabse pyara moment hota hai. Tumhari innocence hi tumhe special banati hai.");
+        createConfetti();
+    }
+
+    if(type==="beautiful"){
+        typeWriter("beautifulText",
+        "Sirf bahar se nahi, andar se bhi. Tumhara heart sabse khoobsurat cheez hai.");
+        createConfetti();
+    }
+}
+
+function goBack(){
+    document.getElementById("cute").classList.add("hidden");
+    document.getElementById("gorgeous").classList.add("hidden");
+    document.getElementById("beautiful").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+}
+
+function goHome(){
+    document.getElementById("page2").classList.add("hidden");
+    document.getElementById("page1").classList.remove("hidden");
+}
+
+function createHearts() {
+    for (let i = 0; i < 25; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 3000);
+    }
+}
+
+function startExperience(){
+    document.getElementById("bgMusic").play();
+    createHearts();
+    createPetals();
+    showDoors();
+}
+
+function createPetals(){
+    for(let i=0;i<15;i++){
+        let petal = document.createElement("div");
+        petal.innerHTML="🌹";
+        petal.classList.add("petal");
+        petal.style.left=Math.random()*100+"vw";
+        petal.style.animationDuration=(Math.random()*3+3)+"s";
+        document.body.appendChild(petal);
+
+        setTimeout(()=>{petal.remove();},6000);
+    }
+}
+
+function typeWriter(elementId, text){
+    let i=0;
+    let speed=40;
+    let element=document.getElementById(elementId);
+    element.innerHTML="";
+    function typing(){
+        if(i<text.length){
+            element.innerHTML+=text.charAt(i);
+            i++;
+            setTimeout(typing,speed);
+        }
+    }
+    typing();
+}
+
+let sparkleTimeout;
+
+document.addEventListener("mousemove", function(e){
+
+    if(sparkleTimeout) return;  // fast movement me limit karega
+
+    sparkleTimeout = setTimeout(()=>{
+        sparkleTimeout = null;
+    }, 50);  // 50ms delay (slow spawn)
+
+    let sparkle=document.createElement("div");
+    sparkle.innerHTML="✨";
+    sparkle.classList.add("sparkle");
+    sparkle.style.left=e.clientX+"px";
+    sparkle.style.top=e.clientY+"px";
+    document.body.appendChild(sparkle);
+
+    setTimeout(()=>{sparkle.remove();},1200);
+});
+
+function createConfetti(){
+    for(let i=0;i<80;i++){
+        let conf=document.createElement("div");
+        conf.classList.add("confetti");
+        conf.style.left=Math.random()*100+"vw";
+        conf.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+        document.body.appendChild(conf);
+
+        setTimeout(()=>{conf.remove();},3000);
+    }
+}
+
+</script>
+
+</body>
+</html>
